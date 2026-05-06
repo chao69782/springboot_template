@@ -1,0 +1,128 @@
+spring:
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+  datasource:
+    username: root
+    password: 123456
+    url: jdbc:mysql://localhost:3306/demo?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    druid:
+      # 初始化大小
+      initial-size: 5
+      # 最小空闲连接数
+      min-idle: 5
+      # 最大活动连接数
+      max-active: 20
+      # 获取连接等待超时时间(毫秒)
+      max-wait: 60000
+      # 间隔多久才进行一次检测，检测需要关闭的空闲连接(毫秒)
+      time-between-eviction-runs-millis: 60000
+      # 一个连接在池中最小生存的时间(毫秒)
+      min-evictable-idle-time-millis: 300000
+      # 验证连接是否有效的SQL
+      validation-query: SELECT 1
+      # 建议配置为true，不影响性能，并且保证安全性
+      test-while-idle: true
+      # 申请连接时执行validationQuery检测连接是否有效
+      test-on-borrow: false
+      # 归还连接时执行validationQuery检测连接是否有效
+      test-on-return: false
+      # 开启Druid监控页面
+      stat-view-servlet:
+        enabled: true
+        url-pattern: /druid/*
+        # 监控页面登录用户名
+        login-username: admin
+        # 监控页面登录密码
+        login-password: admin123
+        # 允许访问的IP地址，不配置则允许所有
+        allow:
+        # 拒绝访问的IP地址
+        deny:
+
+      # 开启Web监控
+      web-stat-filter:
+        enabled: true
+        url-pattern: /*
+        # 排除监控的路径
+        exclusions: '*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid/*'
+
+      # SQL监控配置
+      filter:
+        stat:
+          enabled: true
+          # 慢SQL阈值（毫秒）
+          slow-sql-millis: 1000
+          # 记录慢SQL
+          log-slow-sql: true
+        wall:
+          enabled: true
+  # Redis配置
+  data:
+    redis:
+      # 数据库索引
+      database: 5
+      host: 127.0.0.1
+      port: 6379
+      password: 123456
+# springdoc-openapi 配置
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+  group-configs:
+    - group: '管理端模块'
+      paths-to-match: '/api/admin/**'
+    - group: '用户端模块'
+      paths-to-match: '/api/front/**'
+    - group: '公共模块'
+      paths-to-match: '/api/common/**'
+# knife4j 配置
+knife4j:
+  enable: true
+  setting:
+    language: zh-CN
+
+jwt:
+  # 登录 token 过期时间（按秒计算）
+  expireTime: 604800
+  # 登录 token 解析秘钥
+  secret: Kx9mNpLqRtYwZaBcDeFgHiJkMnOpQrStUvWx
+  # 是否T下线
+  kickOut: true
+# shiro 配置
+security:
+  anon:
+    - /api/admin/sys/user/encryptLogin
+    - /api/admin/sys/user/login
+    - /api/common/captcha/gen
+    - /api/front/user/login
+    # 文件
+    - /file/**
+    # api文档 界面
+    - /v3/**
+    - /doc.html
+    - /swagger-ui.html
+    - /webjars/**
+    # Druid
+    - /druid/**
+#加密key
+encrypt:
+  publicKey: MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1XBtm8tRxtjJYya358i2OAKubb9OP1isEF/2bUj+vGbR/XBXJlaDArjhhQB9bLoPfeI0qbbQkLiQrhY6U8pPrPw0K+cDBEkNUEulS4QG+YFiZ8sAUFcIxXSneKSom/23BwDfW4RnkvRaBEuXwV6Xj8LjhQLb/HmeiMU3TsXNCaHT5MMT0agYEJ0wj+1jKIuKYihbBXo69gaQmCbelDqw46nmmsWMtNt24sFGLu9+OVmfdFtHdsVQxl93t+kcezEX4GIcSkWVN379edm5KTlXvVLDyScMNnRAiyXm1gyYkp8vpfYhjCouSNG+HmGnWSIOxm3yh9U+JKI/7SDEAtqWgQIDAQAB
+  privateKey: MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQDVcG2by1HG2MljJrfnyLY4Aq5tv04/WKwQX/ZtSP68ZtH9cFcmVoMCuOGFAH1sug994jSpttCQuJCuFjpTyk+s/DQr5wMESQ1QS6VLhAb5gWJnywBQVwjFdKd4pKib/bcHAN9bhGeS9FoES5fBXpePwuOFAtv8eZ6IxTdOxc0JodPkwxPRqBgQnTCP7WMoi4piKFsFejr2BpCYJt6UOrDjqeaaxYy023biwUYu7345WZ90W0d2xVDGX3e36Rx7MRfgYhxKRZU3fv152bkpOVe9UsPJJww2dECLJebWDJiSny+l9iGMKi5I0b4eYadZIg7GbfKH1T4koj/tIMQC2paBAgMBAAECggEAAkTJdbjl/VR1OysOhIe2ZgDravFADA/bnfnA5rJiWqkXsHlPZBXyevTBWQmtV56wfM8y5dKan9XuI+NSoMy4Sy6P6Pc92bujfRLthJCEZuYw6DE+90+mRTvoPn3OsPAn6A6qlR5Wn/AF8ZyWhg+s8gZDbxDVwv61gmrxG5rCKzjxoJajKdqqNEhnlIW/01KwRjbp/UZAE87/s/PmnT9ghqqsUSNie2fh5tZZBscMBwEIvHnJHXbRBLVqhUMme401yxZwmfVanLsVlEVRzhSU/WwIuqw6uTVUYM3tNFEqQ1XHyYyX8psEZvKfy+DQ1vZlSy9wI6eiFE6MyohSRgEvwQKBgQDV4iDMpwSXZ6+Wbyc/2F3+52hrIOc1vgBSC8tbELpXi3tNuONAn6cBGzNjzeFciTS0sMMDlz0eGU9wLytj6tuSLUDF6MTh4y4Jc4JG6+JD1Li6+6npbHXX3ndTt/YsfWFv/Be4YEFjBYzdcVwf/SLaskeX7yiN6uEBaDOsYMgvQQKBgQD/d+kvvHWOSbIUAI33mclVGlzSi26YZVpszSustdtmBi+xt6VIjEzHmqPFhOwMnmhAoi3h4Ox9eZAV/A9ephJcvDnlU97Du2sEfSvdVQKqgVI7NhFR907jF8CBCEIXE648xCARL9Ou52ikPsFKOuYo7S9V+W0rW7fBuAeYMZfXQQKBgQDMCK7PbFjV8oSvlpOztT1d6PVUlQvb2chGfJfe5KNO1nGnIEQyJttTE9a/U+yzsPQFl0ZCC6mzJ+P/GhBjfe0+kkrjQX1oG6eUPou+ClJL8QbU4TUix2PXrZLZ23lM0cL86Fjce36E7wuFSBnhLkNsq3vetbhTQgippfT9cUomwQKBgG8tVx0ALkS7C7WqvB3aHoVb0LOMHJhT23NoIq6qAg43eQAlhNe6vxtK0CUAgN3I/mPKcJ9RjHnasnru1B2DtpAHFkcYJeUWpi8w7isHeP6NAyVjlUwPjZRE3PEKkACM/xHQ5Ie2QbBnYuG/sczFLy72cdg/kWQCKUkz9pIkWwlBAoGAEq8PAZ0nkzheSVEKEoaMuXtqwIcJZeAbEFPlfH0soNSLFY+EdchwZA5jJjQhlbY0jDiBzZ5L+Oo8WFx/K44blRZCQKSa/a6d3uSihdztuWv6omlhUZZZB4XRsVctxyIA0jf4tFXLjr1N99/3JNHJC1cTC6LLhh2uB8O2m0Ym9m4=
+
+file:
+  upload:
+    path: D:\data\upload\
+  web:
+    url: /file/**
+
+wechat:
+  wmp:
+    appId: appid
+    appSecret: appsecret
+    qrCodeEnvVersion: trial
